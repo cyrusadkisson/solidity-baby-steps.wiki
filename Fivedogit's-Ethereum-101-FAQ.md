@@ -24,22 +24,20 @@ I use https://poloniex.com/exchange#btc_eth and it’s really sweet. Just ignore
 
 ### Where can I find a denomination converter?
 http://ether.fund/tool/converter 
-General
-✓?
-Task/Question
-Answer
-✓
-What is Ethereum?
+
+## General
+
+### What is Ethereum?
 Obviously, this is a very broad question, but here’s how I usually ELI5 to my non-technical friends…
 Bitcoin says “Send X from A to B”. Ethereum says “Send X from A to B if J and K but not L”
 Further, where all bitcoins always reside in the accounts of its participants, Ethereum has a second type of account: contracts. A contract can hold value and do something with it based on conditionals. For instance, a hundred people could pay $1 into a raffle contract which is rigged to pay out to a random user on the 100th payment.
-✓
-Ethereum has two types of accounts, “normal” (think Bitcoin) and contracts. Given only a hash, is it possible to tell which type an account is?
+
+### Ethereum has two types of accounts, “normal” (think Bitcoin) and contracts. Given only a hash, is it possible to tell which type an account is?
 Both types have hashes of the same length, so that’s not enough. Contract-type accounts have a “data” attribute while “normal” accounts do not. Use “web3.eth.getCode(<address string>)”. If that method returns “0x”, you’re dealing with an account. Anything more than that means it’s a contract.
 
 Not currently possible in Solidity.
-✓
-Gas is a new concept. What is it? And what is the relationship between “gas/startgas” and “gasprice”?
+
+### Gas is a new concept. What is it? And what is the relationship between “gas/startgas” and “gasprice”?
 In Bitcoin, every transaction creates the same amount of “work” for the network. In Ethereum, different transactions have different costs to the network in storage, processor and memory usage, so these transactions need to be “charged” accordingly. Best “official” explanation I’ve found is here (“gas” vs “gasprice” is the first bullet): 
 https://github.com/ethereum/wiki/wiki/Design-Rationale#gas-and-fees 
 
@@ -50,73 +48,69 @@ Example use (https://github.com/fivedogit/solidity-baby-steps/blob/master/contra
 indexof.indexOf.sendTransaction("I am cool", "cool", {from:eth.coinbase,gas:3141592, gasprice:50000000000});
 
 Note: Gas and Ether are the same thing. What makes gas “gas” is how it’s used -- as payment for a transaction.
-✓
-Does the current block gas limit apply to each transaction only or all transactions in the block?
+
+### Does the current block gas limit apply to each transaction only or all transactions in the block?
 All transactions in the block.
 For instance, right now, with a gas limit of 3.14 million, 10x transactions of 300,000 could be processed in a block. 2x transactions of 3 million could not. As I understand it, one would get pushed to a subsequent block. I don’t know which is chosen for processing first.
-✓
-When will the gas limit get raised?
+
+### When will the gas limit get raised?
 The block gas limit is determined by miners. According to the protocol, they can raise/lower it by 1/1000 of the previous block. 
 Currently (9/22/2015), geth is set up to automatically increase the gas limit if the previous block used more than ⅔ of the previous block gas limit and automatically decrease it if it’s below the threshold. In practice, an increase (probably) never happens, and even if it does, most blocks are well below the ⅔ threshold, so the limit would fall back to pi million quickly. Gas usage is very spikey like that. See http://stats.ethdev.com 
 Furthermore, for miners to amend the ⅔ logic, they’d need to alter geth’s code and build from source which is not going to happen en masse. 
 There are ongoing discussions about what to do about this on https://gitter.im/ethereum/research. Vitalik floated the idea of making the limit 4x its current limit and leaving the ⅔ logic the way it is. I support the 4x increase, but I think the ⅔ logic needs to be rethought.
-✓
-I’ve seen references to “shannon” as an ETH denomination (= .001 szabo), but it doesn’t appear on http://ether.fund/tool/converter. What’s with that?
+
+### I’ve seen references to “shannon” as an ETH denomination (= .001 szabo), but it doesn’t appear on http://ether.fund/tool/converter. What’s with that?
 Mention of “shannon” appears here: https://blog.ethereum.org/2015/08/04/the-thawing-frontier/ 
 Also on Wikipedia: https://en.wikipedia.org/wiki/Ethereum 
 ----------------
 Ursium answer: https://www.reddit.com/r/ethereum/comments/3g8grm/ether_unit_converter_wei_finney_szabo_btc/ 
 Ada = 103 Wei, Babbage = 106 Wei, Shannon = 109 Wei, Szabo = 1012 Wei, Finney = 1015 Wei, 
 Ether = 1018 Wei. In other words, Shannon == 1 Gwei == 1 billion Wei
-✓
-I’ve seen references to a GlobalRegistrar in various places -- an “official” name registration to map names to addresses (like DNS). Where is it and how do I use it?
+
+### I’ve seen references to a GlobalRegistrar in various places -- an “official” name registration to map names to addresses (like DNS). Where is it and how do I use it?
 Apparently it hasn’t been released yet for frontier according to github user “rifikki”. If you’ve seen these registrar attempts/discussions around, they’re either “unofficial” or were used during testing and are no longer active. I think the DEVs may be trying to work out how to prevent squatting first. 
 
 There is a gitter channel here: https://gitter.im/ethereum/go-ethereum/name-registry but it’s unclear if it’s still active.
 
 I’ll post usage information here when it becomes available.
-✓
-How many ethers were purchased during the pre-sale, exist now or will exist?
+
+### How many ethers were purchased during the pre-sale, exist now or will exist?
 From ursium: "There is no maximum. 60,102,216 ethers were created during the sale, plus 2x pools of 9.9% each. 26% of 60,102,216 will be created through mining every year. This means that 15,626,576 will be created every year on top of the 60m and the two pools. 
 
 After a while, 15,626,576 ether won't represent much of the total ether available, making the system dis-inflationary (i.e., inflation perpetually trending towards 0 but never reaching it)."
-✓
-What is proof of stake and when will Ethereum switch to it?
+
+### What is proof of stake and when will Ethereum switch to it?
 Right now, ethereum uses “proof of work” mining. This means miners use their graphics cards to essentially guess random numbers until somebody guesses the right number. Each guess is based on the past Ethereum transaction ledger and therefore represents a “vote” for what a miner believes is the “correct” chain. It is in miners’ economic self-interest to make guesses based on the “correct” chain because they won’t get rewarded (or rewarded as much) for guessing on the wrong chain. This is what keeps the ledger consensus intact.
 
 The downside to PoW is the ridiculous energy usage it takes to keep all these graphics cards running 24/7. Proof of Stake (PoS) is a different type of mining based on ether holdings. Rather than graphic card hashpower representing a miner’s right to make guesses for the next block, their ether holdings do. No more graphics cards necessary.
 
 A mechanism is built into the Ethereum protocol to make PoW (GPU) mining insanely difficult sometime in mid-2016, which will force miners to switch to Proof of Stake if they hope to stay competitive.
-Mining
-✓?
-Task/Question
-Answer
-✓
-Is it possible to mine ethereum with only a CPU?
+
+## Mining
+
+### Is it possible to mine ethereum with only a CPU?
 Yes, but it would be pointless. The difficulty is already way too high for that. You’ll need a fairly powerful GPU to do it.
-✓
-How much system RAM does a computer need to mine Ethers?
+
+### How much system RAM does a computer need to mine Ethers?
 I cheaped out when I was building and put 4GB in there. Not enough. Added another 2GB and it worked. The reason is the system RAM has to hold a large file in memory in order to do its thing.
-✓
-Would my GPU be any good at mining ethereum?
+
+### Would my GPU be any good at mining ethereum?
 Check out this amazing GPU efficiency breakdown. 
 https://docs.google.com/spreadsheets/d/1s5SaThZ5eOSAiVMpmuIjz-_YjIlcxttAzKuWKAbczds/edit#gid=0 
-✓
-What mining pools are out there to join?
+
+### What mining pools are out there to join?
 Check out https://etherchain.org/statistics/miners 
-✓-
-What does it mean that a miner can “choose” information to provide or which transactions to include?
+
+### What does it mean that a miner can “choose” information to provide or which transactions to include?
 Successfully discovering (mining) a block grants certain privileges to the miner. They get to choose the gas limit for the next block, for instance (within +/- 1/1000 of the last block). They also provide the timestamp (which affects the alias “now”, obviously) and probably some other input as well. Conversely, there are variables they cannot alter. A list of global variables is available here: https://github.com/ethereum/wiki/wiki/Solidity-Tutorial#global-variables  
 If you have a definitive list of which of these miners can and cannot modify/include, please email it to me.
-✓
-What order are tx processed in? Do miners get to decide?
+
+### What order are tx processed in? Do miners get to decide?
 Miners decide the order. Geth, by default, orders them by highest gas price until the block is filled. 
-Geth
-✓?
-Task/Question
-Answer
-✓
-What is geth?
+
+## Geth
+
+### What is geth?
 “geth” is the Go-language client program that runs a node on your computer. That is, it gathers the entire ethereum ledger and listens for new blocks. It has a console that allows you to interact with the ethereum network. “web3” (which you’ll see in a lot of the examples) is the Javascript library that geth uses for most commands. 
 
 The geth-like program in the C++ implementation is called “eth” and the Python one is called “pyeth”. I haven’t used them as much, but they are similar in function.
