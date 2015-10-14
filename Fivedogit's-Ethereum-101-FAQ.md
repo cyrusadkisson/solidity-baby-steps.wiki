@@ -114,86 +114,86 @@ Miners decide the order. Geth, by default, orders them by highest gas price unti
 “geth” is the Go-language client program that runs a node on your computer. That is, it gathers the entire ethereum ledger and listens for new blocks. It has a console that allows you to interact with the ethereum network. “web3” (which you’ll see in a lot of the examples) is the Javascript library that geth uses for most commands. 
 
 The geth-like program in the C++ implementation is called “eth” and the Python one is called “pyeth”. I haven’t used them as much, but they are similar in function.
-✓
-How do I install geth?
+
+### How do I install geth?
 This link is called “Building Ethereum” but it has links to instructions for getting the binaries through various package managers. I highly recommend using a package manager so you automatically get the most up-to-date versions of the software. https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum 
-✓
-Ok. I’ve installed geth. How do I create a new account?
+
+### Ok. I’ve installed geth. How do I create a new account?
 If you bought during the presale (aka the Ethersale) back in 2014, then you should have a .json file with your account info. Use this from the command line (close geth if you have already started it):
-$> geth wallet import /path/to/my/presale.wallet
+`$> geth wallet import /path/to/my/presale.wallet`
 Otherwise, create an entirely new account with this command:
-$> geth account new
+`$> geth account new`
 More info here: https://ethereum.gitbooks.io/frontier-guide/content/managing_accounts.html 
-✓
-How do I change my account password?
+
+### How do I change my account password?
 From a system terminal window, type
-$> geth account update 0xabc123… (no quotes)
+`$> geth account update 0xabc123… (no quotes)`
 It’ll ask you for your existing password. Enter it. Then enter the new password twice. DO NOT FORGET IT.
-Unlocking account 0xabc123... | Attempt 1/3
-Passphrase: 
-Account '0xabc123...' unlocked.
-Please give a new password. Do not forget this password.
-Passphrase: 
-Repeat Passphrase: 
+`Unlocking account 0xabc123... | Attempt 1/3`
+`Passphrase: `
+`Account '0xabc123...' unlocked.`
+`Please give a new password. Do not forget this password.`
+`Passphrase: `
+`Repeat Passphrase: `
 If you have multiple accounts (you can check this by typing eth.accounts in your geth console), you can use the update to rearrange your account list. Whichever one you update will go to the end of your list. The rest will shift left.
-✓
-How do I send ether to an address?
+
+### How do I send ether to an address?
 The following command will send 1.75 ether from your first account to your second account.
-> web3.eth.sendTransaction({from:eth.accounts[0],to:eth.accounts[1],value:web3.toWei(1.75,"ether")});
-✓
-Geth makes too much log noise and I can’t see what I’m doing.
+`> web3.eth.sendTransaction({from:eth.accounts[0],to:eth.accounts[1],value:web3.toWei(1.75,"ether")});`
+
+### Geth makes too much log noise and I can’t see what I’m doing.
 Start geth with ‘geth --verbosity “2” console’
-OR avsa: “In my opinion the best way to solve that is, on most terminals, open a second window and type on there "geth attach" so that all the logs will appear on the secondary window” (That is, “geth” and then “geth attach”. The “geth attach” window will automatically drop into console.) (This is what I do now.)
-✓
-How can I get an immediate return value from a non-constant (transactional) method in console
+OR avsa: "In my opinion the best way to solve that is, on most terminals, open a second window and type on there "geth attach" so that all the logs will appear on the secondary window" (That is, "geth" and then "geth attach". The "geth attach" window will automatically drop into console.) (This is what I do now.)
+
+### How can I get an immediate return value from a non-constant (transactional) method in console
 9/2/2015 Not yet possible. First, do your sendTransaction to the non-constant method, wait for the transaction to be mined (i.e. take place), then use a separate constant method to retrieve the value you want.
-See https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/20_value_incrementer.sol 
-✓
-Inside geth, display the amount of gas expended on a sendTransaction call
+See [https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/20_value_incrementer.sol](https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/20_value_incrementer.sol) 
+
+### Inside geth, display the amount of gas expended on a sendTransaction call
 var receipt = web3.eth.getTransactionReceipt(<transaction hash>), then display receipt.
-✓
-How do I send parameters to a non-constant function with sendTransaction?
+
+### How do I send parameters to a non-constant function with sendTransaction?
 for
-function increment(int howmuch, int _customvalue) { … }
+`function increment(int howmuch, int _customvalue) { … }`
 do this: 
-incrementer3.increment.sendTransaction(3,9, {from:eth.coinbase,gas:1000000});
+`incrementer3.increment.sendTransaction(3,9, {from:eth.coinbase,gas:1000000});`
 Make sure your gas payment is high enough.
-✓
-How do you interact with a contract that was published in the past?
+
+### How do you interact with a contract that was published in the past?
 If you already have the contract address skip to the code snippet below. If not, you’ll need to find it. First, look up the publishing account on etherchain.org (usually your eth.coinbase). Next, find the transaction you used to create the contract. It’ll be one of the “new contract” rows. Finally, inside geth, get the transaction receipt, and the contract address will be the “contractAddress” property of the receipt. 
 
 To get the abi, recompile your contract (usually here https://chriseth.github.io/browser-solidity/). Now that you have the abi and the contract address, you’re ready to regain access to the contract.
 
-var abi = <cut and paste the contract abi here>;
-var contract = web3.eth.contract(abi).at(<contract address>);
-contract.functionname();
-contract.functionname.sendTransaction(...);
+`var abi = <cut and paste the contract abi here>;`
+`var contract = web3.eth.contract(abi).at(<contract address>);`
+`contract.functionname();`
+`contract.functionname.sendTransaction(...);`
 
-sample abi from https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/05_greeter.sol 
+sample abi from [https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/05_greeter.sol ](https://github.com/fivedogit/solidity-baby-steps/blob/master/contracts/05_greeter.sol )
 
-[{"constant":false,"inputs":[],"name":"kill","outputs":[],"type":"function"},{"constant":true,"inputs":[],"name":"getBlockNumber","outputs":[{"name":"","type":"uint256"}],"type":"function"},{"constant":false,"inputs":[{"name":"_newgreeting","type":"string"}],"name":"setGreeting","outputs":[],"type":"function"},{"constant":true,"inputs":[],"name":"greet","outputs":[{"name":"","type":"string"}],"type":"function"},{"inputs":[{"name":"_greeting","type":"string"}],"type":"constructor"}]
-✓
-Sometimes my contracts compile and deploy and I can sendTransaction to its non-constant functions, but the logic in the function doesn’t seem to execute. No errors.
+`[{"constant":false,"inputs":[],"name":"kill","outputs":[],"type":"function"},{"constant":true,"inputs":[],"name":"getBlockNumber","outputs":[{"name":"","type":"uint256"}],"type":"function"},{"constant":false,"inputs":[{"name":"_newgreeting","type":"string"}],"name":"setGreeting","outputs":[],"type":"function"},{"constant":true,"inputs":[],"name":"greet","outputs":[{"name":"","type":"string"}],"type":"function"},{"inputs":[{"name":"_greeting","type":"string"}],"type":"constructor"}]`
+
+### Sometimes my contracts compile and deploy and I can sendTransaction to its non-constant functions, but the logic in the function doesn’t seem to execute. No errors.
 Increase how much gas you’re sending along. This caused me big headaches until I finally realized it 2 days later.
 Ex: incrementer3.increment.sendTransaction(3,9, {from:eth.coinbase,gas:1000000});
 
 9/12/2015: I also got this erroneous behavior when I deployed a contract with an array creation and tried to write a value in the array at an index that didn’t exist. I suspect there are many ways you can have failed transactions. Check your code.
 
 
-What is the “logs” array in a transaction receipt?
+### What is the “logs” array in a transaction receipt?
 {
   blockHash: "0xdcb73cb28e7baaeb1b24e6aeae4e46f7ffea0ee3b5bf1afd8ae5f0eb2312954f",
   blockNumber: 224644,
   contractAddress: "0x37f18e3eef435e80f490c0beafd9cf0365686658",
   cumulativeGasUsed: 161639,
   gasUsed: 161639,
-  logs: [],
+  logs: [], 
   transactionHash: "0x3411264089ee335cd8e3af7e2e5de775a1088a40853a8576b215e221f5890e5e",
   transactionIndex: 0
 }
 
 
-What is the “transactionIndex” in a transaction receipt?
+### What is the “transactionIndex” in a transaction receipt?
 {
   blockHash: "0xdcb73cb28e7baaeb1b24e6aeae4e46f7ffea0ee3b5bf1afd8ae5f0eb2312954f",
   blockNumber: 224644,
@@ -206,15 +206,10 @@ What is the “transactionIndex” in a transaction receipt?
 }
 9/12/2015: My guess is it’s for use in batch requests. The second tx executed in the batch would be “1”, etc. I’ll check this off once I’ve confirmed it.
 
-
-What happens if you delete the ~/.ethereum/dapp directory/database and restart?
-
-
-✓
-If I send a transaction and it runs out of gas before completion, what happens?
+### If I send a transaction and it runs out of gas before completion, what happens?
 The miner gets the gas payment. You’re SOL. If you thought the transaction might execute at some point in the future when the block gas limit goes up and the tx becomes possible, that’s a big negatory, good buddy. It will not excute in the future.
-✓
-What is the difference between .call() and .sendTransaction()?
+
+### What is the difference between .call() and .sendTransaction()?
 .call() is basically the same as .sendTransaction() except that .call() is for constant methods where .sendTransaction() is for non-constant (transactional) methods.
 
 “But I thought we use ‘contractvariable.someMethod()’ for constant calls. You said so in the previous answer!” That’s true. But ‘contractvariable.someMethod()’= ‘contractvariable.someMethod.call()’, So why do we need .call() at all? For asynchronicity.  Some constant methods may take a long time to complete. This’ll hang your execution. No gouda. To make these calls asynchronous, include a callback function as the last parameter to .call() like this:
