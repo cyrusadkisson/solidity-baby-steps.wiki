@@ -20,7 +20,7 @@ I use https://poloniex.com/exchange#btc_eth and it's really sweet. Just ignore t
 ### How can I check the balance of an address? 
 1. Use a site like https://etherchain.org (which will always have the most recent information)
 2. Use a command-line client like geth: "web3.fromWei(web3.eth.getBalance('0xabc123...'))". Your client has to be up-to-date, though, or the information may be incorrect. 
-3. In Solidity, <address>.balance.
+3. In Solidity, someaddress.balance.
 
 ### Where can I find a denomination converter?
 http://ether.fund/tool/converter 
