@@ -1,6 +1,6 @@
 Send additions or corrections to fivedogit@gmail.com or @fivedogit. I'm also available for contracting, part-time or full-time employment. My background is BS CompSci, sales engineering, Linux (esp. video systems), Java, Spring, Hibernate, AWS and CDN/DNS-related techs. Prefer NYC or the Lexington, Louisville, Cincinnati area.
 
-Tip jar: ETH 0xcf684dfb8304729355b58315e8019b1aa2ad1bac (Not a single tip yet? You guys are some cheap bastards. Thanks kind stranger at 0x24c117d1d2b3a97ab11a4679c99a774a9eade8d1!)
+Tip jar: ETH 0xcf684dfb8304729355b58315e8019b1aa2ad1bac
 
 ## Informational
 
